@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="UTF-8"?><bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.6.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0" xmlns:qbp="http://www.qbp-simulator.com/Schema201212" xmlns:qbpapi="http://www.qbp-simulator.com/ApiSchema201212">
+  <bpmn:collaboration id="Collaboration_0t67f4j">
+    <bpmn:participant id="Participant_16ylojj" name="QUY TRÌNH PHÁT TRIỂN SẢN PHẨM" processRef="Process_1b3z4cy"/>
+    <bpmn:participant id="Participant_1wox2k8" name="KHÁCH HÀNG"/>
+    <bpmn:messageFlow id="Flow_1lnhk3v" sourceRef="Activity_0hzrbr4" targetRef="Participant_1wox2k8"/>
+    <bpmn:messageFlow id="Flow_1ne9zgk" sourceRef="CommunicationWCus" targetRef="Participant_1wox2k8"/>
+    <bpmn:messageFlow id="Flow_00aln80" sourceRef="Participant_1wox2k8" targetRef="Activity_1od28tl"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1b3z4cy" name="SotaTek" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_14lmvsf">
+      <bpmn:lane id="Lane_07ykb57" name="DEV">
+        <bpmn:flowNodeRef>Activity_168e6fi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0iidtkj</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1wuwwlw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1vq4cdz</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1fvhojh" name="TESTER">
+        <bpmn:flowNodeRef>Activity_0le9ql6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NhanTask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0xp464s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1xtfpkt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1r3dbes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0kvtw86</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_19omeqq</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_01ac0nw" name="QC">
+        <bpmn:flowNodeRef>Activity_1e8n9fo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0c4l03t</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1ywy1gz" name="BA">
+        <bpmn:flowNodeRef>Activity_0jqfqnl</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0hzrbr4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1od28tl</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1jlu7bv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_19pl7wb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1fiozy6</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1q5kkn5" name="SALE">
+        <bpmn:flowNodeRef>Activity_1t00gqb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CommunicationWCus</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1b7p2e8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_034tr9s</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0iau7cq" name="PM">
+        <bpmn:flowNodeRef>Activity_1k5xzs1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_00b6fth</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Devi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0rf3gax</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0rweh7d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1gtmdkk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_11ti1or</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0c6v42q</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:task id="Activity_1k5xzs1" name="Nhận yêu cầu">
+      <bpmn:incoming>Flow_08ib6og</bpmn:incoming>
+      <bpmn:outgoing>Flow_1cox5re</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_00b6fth" name="Theo dõi, quản lý task">
+      <bpmn:incoming>Flow_1cox5re</bpmn:incoming>
+      <bpmn:outgoing>Flow_0be1u1r</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Devi" name="Phân chia công việc (Sử dụng tool Jira)">
+      <bpmn:incoming>Flow_0ghgcfn</bpmn:incoming>
+      <bpmn:outgoing>Flow_167qkqe</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Gateway_0rf3gax">
+      <bpmn:incoming>Flow_0be1u1r</bpmn:incoming>
+      <bpmn:incoming>Flow_0wh2qvl</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ghgcfn</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:parallelGateway id="Gateway_0rweh7d">
+      <bpmn:incoming>Flow_167qkqe</bpmn:incoming>
+      <bpmn:outgoing>Flow_12n4m5y</bpmn:outgoing>
+      <bpmn:outgoing>Flow_088wu6s</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Activity_168e6fi" name="Nhận task">
+      <bpmn:incoming>Flow_088wu6s</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ak6dyk</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_0iidtkj" name="Phát triển sản phẩm">
+      <bpmn:incoming>Flow_0ak6dyk</bpmn:incoming>
+      <bpmn:outgoing>Flow_1fh05ej</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_1wuwwlw" name="Bàn giao cho Tester">
+      <bpmn:incoming>Flow_0hke6w1</bpmn:incoming>
+      <bpmn:outgoing>Flow_0uv087v</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Event_1gtmdkk" name="Hoàn thành phát triển dự án">
+      <bpmn:incoming>Flow_1r6cudy</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Activity_0jqfqnl" name="Phản hồi team nội bộ">
+      <bpmn:incoming>Flow_0iff4zb</bpmn:incoming>
+      <bpmn:outgoing>Flow_08ib6og</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_0le9ql6" name="Bàn giao cho QC">
+      <bpmn:incoming>Flow_06u5div</bpmn:incoming>
+      <bpmn:outgoing>Flow_044lhek</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_1e8n9fo" name="Kiểm tra chất lượng sản phẩm">
+      <bpmn:incoming>Flow_044lhek</bpmn:incoming>
+      <bpmn:outgoing>Flow_1m83j7m</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateThrowEvent id="Event_0c4l03t" name="Hoàn thành sản phẩm">
+      <bpmn:incoming>Flow_1m83j7m</bpmn:incoming>
+      <bpmn:outgoing>Flow_0jt709k</bpmn:outgoing>
+    </bpmn:intermediateThrowEvent>
+    <bpmn:task id="Activity_11ti1or" name="Triển khai sản phẩm">
+      <bpmn:incoming>Flow_0jt709k</bpmn:incoming>
+      <bpmn:outgoing>Flow_1r6cudy</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="NhanTask" name="Nhận task">
+      <bpmn:incoming>Flow_0v1k9tt</bpmn:incoming>
+      <bpmn:outgoing>Flow_1v4v28c</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Gateway_0xp464s">
+      <bpmn:incoming>Flow_0uv087v</bpmn:incoming>
+      <bpmn:incoming>Flow_12n4m5y</bpmn:incoming>
+      <bpmn:outgoing>Flow_0v1k9tt</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:parallelGateway id="Gateway_1xtfpkt">
+      <bpmn:incoming>Flow_1v4v28c</bpmn:incoming>
+      <bpmn:incoming>Flow_0d64o29</bpmn:incoming>
+      <bpmn:incoming>Flow_09opg7w</bpmn:incoming>
+      <bpmn:outgoing>Flow_195520s</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="Gateway_1r3dbes">
+      <bpmn:incoming>Flow_0fhrsf8</bpmn:incoming>
+      <bpmn:outgoing>Flow_06u5div</bpmn:outgoing>
+      <bpmn:outgoing>Flow_09opg7w</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Activity_1t00gqb" name="Thỏa thuận hợp đồng với khách">
+      <bpmn:incoming>Flow_0rkrgt1</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ctwiv2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="CommunicationWCus" name="Trao đổi với khách hàng">
+      <bpmn:incoming>Flow_1ulj9bn</bpmn:incoming>
+      <bpmn:outgoing>Flow_0rkrgt1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:startEvent id="StartEvent_1" name="Bắt đầu dự án">
+      <bpmn:outgoing>Flow_1ulj9bn</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Gateway_1b7p2e8">
+      <bpmn:incoming>Flow_1ctwiv2</bpmn:incoming>
+      <bpmn:outgoing>Flow_0afxt0m</bpmn:outgoing>
+      <bpmn:outgoing>Flow_07g5dpl</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_034tr9s" name="Kết thúc dự án">
+      <bpmn:incoming>Flow_07g5dpl</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Activity_0hzrbr4" name="Phản hồi khách hàng">
+      <bpmn:incoming>Flow_0vuzjr1</bpmn:incoming>
+      <bpmn:outgoing>Flow_1oc49qw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_1od28tl" name="Phân tích yêu cầu thay đổi">
+      <bpmn:incoming>Flow_1oc49qw</bpmn:incoming>
+      <bpmn:outgoing>Flow_0yf1is5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Gateway_1vq4cdz">
+      <bpmn:incoming>Flow_1fh05ej</bpmn:incoming>
+      <bpmn:outgoing>Flow_0hke6w1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0vuzjr1</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:parallelGateway id="Gateway_1jlu7bv">
+      <bpmn:incoming>Flow_1vfs321</bpmn:incoming>
+      <bpmn:incoming>Flow_0afxt0m</bpmn:incoming>
+      <bpmn:outgoing>Flow_100mzaq</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Activity_0c6v42q" name="Cập nhật kế hoạch">
+      <bpmn:incoming>Flow_0yf1is5</bpmn:incoming>
+      <bpmn:outgoing>Flow_0wh2qvl</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:subProcess id="Activity_0kvtw86" name="Kiểm thử sản phẩm">
+      <bpmn:incoming>Flow_195520s</bpmn:incoming>
+      <bpmn:outgoing>Flow_0fhrsf8</bpmn:outgoing>
+      <bpmn:startEvent id="Event_184yxa7" name="Task được nhận">
+        <bpmn:outgoing>Flow_181mpjw</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:task id="Activity_0zjds3a" name="Kiểm thử chức năng sản phẩm">
+        <bpmn:incoming>Flow_181mpjw</bpmn:incoming>
+        <bpmn:outgoing>Flow_0f3tmqv</bpmn:outgoing>
+        <bpmn:outgoing>Flow_1fj3dgi</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="Event_0z124t7" name="Task được hoàn thành">
+        <bpmn:incoming>Flow_0f3tmqv</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_181mpjw" sourceRef="Event_184yxa7" targetRef="Activity_0zjds3a"/>
+      <bpmn:sequenceFlow id="Flow_0f3tmqv" sourceRef="Activity_0zjds3a" targetRef="Event_0z124t7"/>
+      <bpmn:endEvent id="Event_07zl5lp" name="Bug bị sót">
+        <bpmn:incoming>Flow_1fj3dgi</bpmn:incoming>
+        <bpmn:errorEventDefinition id="ErrorEventDefinition_0muc5mg"/>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1fj3dgi" sourceRef="Activity_0zjds3a" targetRef="Event_07zl5lp"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Activity_19pl7wb" name="Phân tích yêu cầu và trao đổi với khách hàng">
+      <bpmn:incoming>Flow_100mzaq</bpmn:incoming>
+      <bpmn:outgoing>Flow_0iff4zb</bpmn:outgoing>
+      <bpmn:startEvent id="Event_0xs7489" name="Yêu cầu từ khách hàng được tiếp nhận">
+        <bpmn:outgoing>Flow_0xmrscd</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:task id="Activity_1g5g8yg" name="Phân tích yêu cầu của khách hàng">
+        <bpmn:incoming>Flow_0xmrscd</bpmn:incoming>
+        <bpmn:outgoing>Flow_1qw96sa</bpmn:outgoing>
+        <bpmn:outgoing>Flow_181mmic</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="Event_1lu9fo3" name="Yêu cầu của khách hàng được xác định">
+        <bpmn:incoming>Flow_1qw96sa</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_0xmrscd" sourceRef="Event_0xs7489" targetRef="Activity_1g5g8yg"/>
+      <bpmn:sequenceFlow id="Flow_1qw96sa" sourceRef="Activity_1g5g8yg" targetRef="Event_1lu9fo3"/>
+      <bpmn:endEvent id="Event_1g7ji0y" name="Yêu cầu bị hiểu sai">
+        <bpmn:incoming>Flow_181mmic</bpmn:incoming>
+        <bpmn:errorEventDefinition id="ErrorEventDefinition_1ofwq1d"/>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_181mmic" sourceRef="Activity_1g5g8yg" targetRef="Event_1g7ji0y"/>
+    </bpmn:subProcess>
+    <bpmn:boundaryEvent id="Event_19omeqq" attachedToRef="Activity_0kvtw86">
+      <bpmn:outgoing>Flow_0d64o29</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_1p5wtpr"/>
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="Event_1fiozy6" name="Hiểu sai yêu cầu" attachedToRef="Activity_19pl7wb">
+      <bpmn:outgoing>Flow_1vfs321</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_0eitkfm"/>
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="Flow_08ib6og" sourceRef="Activity_0jqfqnl" targetRef="Activity_1k5xzs1"/>
+    <bpmn:sequenceFlow id="Flow_1cox5re" sourceRef="Activity_1k5xzs1" targetRef="Activity_00b6fth"/>
+    <bpmn:sequenceFlow id="Flow_0be1u1r" sourceRef="Activity_00b6fth" targetRef="Gateway_0rf3gax"/>
+    <bpmn:sequenceFlow id="Flow_0ghgcfn" sourceRef="Gateway_0rf3gax" targetRef="Devi"/>
+    <bpmn:sequenceFlow id="Flow_167qkqe" sourceRef="Devi" targetRef="Gateway_0rweh7d"/>
+    <bpmn:sequenceFlow id="Flow_0wh2qvl" sourceRef="Activity_0c6v42q" targetRef="Gateway_0rf3gax"/>
+    <bpmn:sequenceFlow id="Flow_12n4m5y" sourceRef="Gateway_0rweh7d" targetRef="Gateway_0xp464s"/>
+    <bpmn:sequenceFlow id="Flow_088wu6s" sourceRef="Gateway_0rweh7d" targetRef="Activity_168e6fi"/>
+    <bpmn:sequenceFlow id="Flow_0ak6dyk" sourceRef="Activity_168e6fi" targetRef="Activity_0iidtkj"/>
+    <bpmn:sequenceFlow id="Flow_1fh05ej" sourceRef="Activity_0iidtkj" targetRef="Gateway_1vq4cdz"/>
+    <bpmn:sequenceFlow id="Flow_0hke6w1" sourceRef="Gateway_1vq4cdz" targetRef="Activity_1wuwwlw"/>
+    <bpmn:sequenceFlow id="Flow_0uv087v" sourceRef="Activity_1wuwwlw" targetRef="Gateway_0xp464s"/>
+    <bpmn:sequenceFlow id="Flow_1r6cudy" sourceRef="Activity_11ti1or" targetRef="Event_1gtmdkk"/>
+    <bpmn:sequenceFlow id="Flow_0iff4zb" sourceRef="Activity_19pl7wb" targetRef="Activity_0jqfqnl"/>
+    <bpmn:sequenceFlow id="Flow_06u5div" name="đạt chất lượng" sourceRef="Gateway_1r3dbes" targetRef="Activity_0le9ql6"/>
+    <bpmn:sequenceFlow id="Flow_044lhek" sourceRef="Activity_0le9ql6" targetRef="Activity_1e8n9fo"/>
+    <bpmn:sequenceFlow id="Flow_1m83j7m" sourceRef="Activity_1e8n9fo" targetRef="Event_0c4l03t"/>
+    <bpmn:sequenceFlow id="Flow_0jt709k" sourceRef="Event_0c4l03t" targetRef="Activity_11ti1or"/>
+    <bpmn:sequenceFlow id="Flow_0v1k9tt" sourceRef="Gateway_0xp464s" targetRef="NhanTask"/>
+    <bpmn:sequenceFlow id="Flow_1v4v28c" sourceRef="NhanTask" targetRef="Gateway_1xtfpkt"/>
+    <bpmn:sequenceFlow id="Flow_0d64o29" name="Không cover hết bug" sourceRef="Event_19omeqq" targetRef="Gateway_1xtfpkt"/>
+    <bpmn:sequenceFlow id="Flow_09opg7w" name="Không đạt chất lượng" sourceRef="Gateway_1r3dbes" targetRef="Gateway_1xtfpkt"/>
+    <bpmn:sequenceFlow id="Flow_195520s" sourceRef="Gateway_1xtfpkt" targetRef="Activity_0kvtw86"/>
+    <bpmn:sequenceFlow id="Flow_0fhrsf8" sourceRef="Activity_0kvtw86" targetRef="Gateway_1r3dbes"/>
+    <bpmn:sequenceFlow id="Flow_0rkrgt1" sourceRef="CommunicationWCus" targetRef="Activity_1t00gqb"/>
+    <bpmn:sequenceFlow id="Flow_1ctwiv2" sourceRef="Activity_1t00gqb" targetRef="Gateway_1b7p2e8"/>
+    <bpmn:sequenceFlow id="Flow_1ulj9bn" sourceRef="StartEvent_1" targetRef="CommunicationWCus"/>
+    <bpmn:sequenceFlow id="Flow_0afxt0m" name="Thành công" sourceRef="Gateway_1b7p2e8" targetRef="Gateway_1jlu7bv"/>
+    <bpmn:sequenceFlow id="Flow_07g5dpl" name="Không thành công" sourceRef="Gateway_1b7p2e8" targetRef="Event_034tr9s"/>
+    <bpmn:sequenceFlow id="Flow_0vuzjr1" sourceRef="Gateway_1vq4cdz" targetRef="Activity_0hzrbr4"/>
+    <bpmn:sequenceFlow id="Flow_1oc49qw" sourceRef="Activity_0hzrbr4" targetRef="Activity_1od28tl"/>
+    <bpmn:sequenceFlow id="Flow_0yf1is5" sourceRef="Activity_1od28tl" targetRef="Activity_0c6v42q"/>
+    <bpmn:sequenceFlow id="Flow_1vfs321" sourceRef="Event_1fiozy6" targetRef="Gateway_1jlu7bv"/>
+    <bpmn:sequenceFlow id="Flow_100mzaq" sourceRef="Gateway_1jlu7bv" targetRef="Activity_19pl7wb"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0t67f4j">
+      <bpmndi:BPMNShape id="Participant_16ylojj_di" bpmnElement="Participant_16ylojj" isHorizontal="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="155" y="290" width="1525" height="1710"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_07ykb57_di" bpmnElement="Lane_07ykb57" isHorizontal="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="185" y="1300" width="1495" height="180"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1fvhojh_di" bpmnElement="Lane_1fvhojh" isHorizontal="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="185" y="1480" width="1495" height="370"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_01ac0nw_di" bpmnElement="Lane_01ac0nw" isHorizontal="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="185" y="1850" width="1495" height="150"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1ywy1gz_di" bpmnElement="Lane_1ywy1gz" isHorizontal="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="185" y="500" width="1495" height="510"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1q5kkn5_di" bpmnElement="Lane_1q5kkn5" isHorizontal="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="185" y="290" width="1495" height="210"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0iau7cq_di" bpmnElement="Lane_0iau7cq" isHorizontal="true" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="185" y="1010" width="1495" height="290"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1k5xzs1_di" bpmnElement="Activity_1k5xzs1" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="370" y="1130" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_00b6fth_di" bpmnElement="Activity_00b6fth" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="520" y="1130" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0up78sj_di" bpmnElement="Devi" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="760" y="1130" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0rf3gax_di" bpmnElement="Gateway_0rf3gax">
+        <dc:Bounds x="785" y="1055" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0rweh7d_di" bpmnElement="Gateway_0rweh7d">
+        <dc:Bounds x="785" y="1235" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_168e6fi_di" bpmnElement="Activity_168e6fi" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="760" y="1350" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0iidtkj_di" bpmnElement="Activity_0iidtkj" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="990" y="1350" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1wuwwlw_di" bpmnElement="Activity_1wuwwlw" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1290" y="1350" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1gtmdkk_di" bpmnElement="Event_1gtmdkk">
+        <dc:Bounds x="1602" y="1152" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1580" y="1115" width="82" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0jqfqnl_di" bpmnElement="Activity_0jqfqnl" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="810" y="820" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0le9ql6_di" bpmnElement="Activity_0le9ql6" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1250" y="1580" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1e8n9fo_di" bpmnElement="Activity_1e8n9fo" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1260" y="1880" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0c4l03t_di" bpmnElement="Event_0c4l03t" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1472" y="1902" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1452" y="1945" width="78" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_11ti1or_di" bpmnElement="Activity_11ti1or" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1440" y="1130" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0lreacf_di" bpmnElement="NhanTask" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="420" y="1590" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0xp464s_di" bpmnElement="Gateway_0xp464s">
+        <dc:Bounds x="445" y="1505" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1xtfpkt_di" bpmnElement="Gateway_1xtfpkt">
+        <dc:Bounds x="575" y="1605" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1r3dbes_di" bpmnElement="Gateway_1r3dbes" isMarkerVisible="true">
+        <dc:Bounds x="1115" y="1595" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1t00gqb_di" bpmnElement="Activity_1t00gqb" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="690" y="370" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1hw19yk_di" bpmnElement="CommunicationWCus" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="480" y="370" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="352" y="392" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="336" y="435" width="70" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1b7p2e8_di" bpmnElement="Gateway_1b7p2e8" isMarkerVisible="true">
+        <dc:Bounds x="875" y="385" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_034tr9s_di" bpmnElement="Event_034tr9s">
+        <dc:Bounds x="1432" y="392" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1414" y="435" width="73" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0hzrbr4_di" bpmnElement="Activity_0hzrbr4" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1160" y="680" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1od28tl_di" bpmnElement="Activity_1od28tl" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="990" y="680" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1vq4cdz_di" bpmnElement="Gateway_1vq4cdz">
+        <dc:Bounds x="1185" y="1365" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1jlu7bv_di" bpmnElement="Gateway_1jlu7bv">
+        <dc:Bounds x="715" y="565" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0c6v42q_di" bpmnElement="Activity_0c6v42q" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1000" y="1130" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1ka4npk_di" bpmnElement="Activity_0kvtw86" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="657" y="1555" width="405" height="215"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_184yxa7_di" bpmnElement="Event_184yxa7">
+        <dc:Bounds x="694" y="1662" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="673" y="1705" width="80" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0zjds3a_di" bpmnElement="Activity_0zjds3a">
+        <dc:Bounds x="802" y="1640" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0z124t7_di" bpmnElement="Event_0z124t7">
+        <dc:Bounds x="984" y="1662" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="962" y="1705" width="80" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_07zl5lp_di" bpmnElement="Event_07zl5lp">
+        <dc:Bounds x="952" y="1582" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="945" y="1625" width="50" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_181mpjw_di" bpmnElement="Flow_181mpjw">
+        <di:waypoint x="730" y="1680"/>
+        <di:waypoint x="802" y="1680"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0f3tmqv_di" bpmnElement="Flow_0f3tmqv">
+        <di:waypoint x="902" y="1680"/>
+        <di:waypoint x="984" y="1680"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1fj3dgi_di" bpmnElement="Flow_1fj3dgi">
+        <di:waypoint x="840" y="1640"/>
+        <di:waypoint x="840" y="1600"/>
+        <di:waypoint x="952" y="1600"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_1o4iyee_di" bpmnElement="Activity_19pl7wb" isExpanded="true" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="310" y="680" width="390" height="215"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0xs7489_di" bpmnElement="Event_0xs7489">
+        <dc:Bounds x="342" y="797" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="318" y="840" width="86" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1g5g8yg_di" bpmnElement="Activity_1g5g8yg">
+        <dc:Bounds x="450" y="775" width="100" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1lu9fo3_di" bpmnElement="Event_1lu9fo3">
+        <dc:Bounds x="622" y="797" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="597" y="840" width="87" height="40"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1g7ji0y_di" bpmnElement="Event_1g7ji0y">
+        <dc:Bounds x="582" y="727" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="562" y="770" width="76" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0xmrscd_di" bpmnElement="Flow_0xmrscd">
+        <di:waypoint x="378" y="815"/>
+        <di:waypoint x="450" y="815"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qw96sa_di" bpmnElement="Flow_1qw96sa">
+        <di:waypoint x="550" y="815"/>
+        <di:waypoint x="622" y="815"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_181mmic_di" bpmnElement="Flow_181mmic">
+        <di:waypoint x="500" y="775"/>
+        <di:waypoint x="500" y="745"/>
+        <di:waypoint x="582" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_16ebed0_di" bpmnElement="Event_19omeqq">
+        <dc:Bounds x="774" y="1752" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1fiozy6_di" bpmnElement="Event_1fiozy6">
+        <dc:Bounds x="442" y="877" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="369" y="908" width="82" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_08ib6og_di" bpmnElement="Flow_08ib6og">
+        <di:waypoint x="850" y="900"/>
+        <di:waypoint x="850" y="1030"/>
+        <di:waypoint x="420" y="1030"/>
+        <di:waypoint x="420" y="1130"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="450" y="463" width="88" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1cox5re_di" bpmnElement="Flow_1cox5re">
+        <di:waypoint x="470" y="1170"/>
+        <di:waypoint x="520" y="1170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0be1u1r_di" bpmnElement="Flow_0be1u1r">
+        <di:waypoint x="570" y="1130"/>
+        <di:waypoint x="570" y="1080"/>
+        <di:waypoint x="785" y="1080"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ghgcfn_di" bpmnElement="Flow_0ghgcfn">
+        <di:waypoint x="810" y="1105"/>
+        <di:waypoint x="810" y="1130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_167qkqe_di" bpmnElement="Flow_167qkqe">
+        <di:waypoint x="810" y="1210"/>
+        <di:waypoint x="810" y="1235"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0wh2qvl_di" bpmnElement="Flow_0wh2qvl">
+        <di:waypoint x="1000" y="1170"/>
+        <di:waypoint x="910" y="1170"/>
+        <di:waypoint x="910" y="1080"/>
+        <di:waypoint x="835" y="1080"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12n4m5y_di" bpmnElement="Flow_12n4m5y">
+        <di:waypoint x="785" y="1260"/>
+        <di:waypoint x="360" y="1260"/>
+        <di:waypoint x="360" y="1530"/>
+        <di:waypoint x="445" y="1530"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="228" y="799" width="67" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_088wu6s_di" bpmnElement="Flow_088wu6s">
+        <di:waypoint x="810" y="1285"/>
+        <di:waypoint x="810" y="1350"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="865" y="721" width="70" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ak6dyk_di" bpmnElement="Flow_0ak6dyk">
+        <di:waypoint x="860" y="1390"/>
+        <di:waypoint x="990" y="1390"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1fh05ej_di" bpmnElement="Flow_1fh05ej">
+        <di:waypoint x="1090" y="1390"/>
+        <di:waypoint x="1185" y="1390"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0hke6w1_di" bpmnElement="Flow_0hke6w1">
+        <di:waypoint x="1235" y="1390"/>
+        <di:waypoint x="1290" y="1390"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uv087v_di" bpmnElement="Flow_0uv087v">
+        <di:waypoint x="1340" y="1430"/>
+        <di:waypoint x="1340" y="1530"/>
+        <di:waypoint x="495" y="1530"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1361" y="902" width="77" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1r6cudy_di" bpmnElement="Flow_1r6cudy">
+        <di:waypoint x="1540" y="1170"/>
+        <di:waypoint x="1602" y="1170"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0iff4zb_di" bpmnElement="Flow_0iff4zb">
+        <di:waypoint x="700" y="860"/>
+        <di:waypoint x="810" y="860"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_06u5div_di" bpmnElement="Flow_06u5div">
+        <di:waypoint x="1165" y="1620"/>
+        <di:waypoint x="1250" y="1620"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1172" y="1602" width="72" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_044lhek_di" bpmnElement="Flow_044lhek">
+        <di:waypoint x="1300" y="1660"/>
+        <di:waypoint x="1300" y="1880"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="426" y="1153" width="88" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1m83j7m_di" bpmnElement="Flow_1m83j7m">
+        <di:waypoint x="1360" y="1920"/>
+        <di:waypoint x="1472" y="1920"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0jt709k_di" bpmnElement="Flow_0jt709k">
+        <di:waypoint x="1490" y="1902"/>
+        <di:waypoint x="1490" y="1210"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0v1k9tt_di" bpmnElement="Flow_0v1k9tt">
+        <di:waypoint x="470" y="1555"/>
+        <di:waypoint x="470" y="1590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1v4v28c_di" bpmnElement="Flow_1v4v28c">
+        <di:waypoint x="520" y="1630"/>
+        <di:waypoint x="575" y="1630"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0d64o29_di" bpmnElement="Flow_0d64o29">
+        <di:waypoint x="792" y="1788"/>
+        <di:waypoint x="792" y="1830"/>
+        <di:waypoint x="600" y="1830"/>
+        <di:waypoint x="600" y="1655"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="699" y="1786" width="81" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_09opg7w_di" bpmnElement="Flow_09opg7w">
+        <di:waypoint x="1140" y="1645"/>
+        <di:waypoint x="1140" y="1920"/>
+        <di:waypoint x="580" y="1920"/>
+        <di:waypoint x="580" y="1635"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1102" y="1705" width="75" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_195520s_di" bpmnElement="Flow_195520s">
+        <di:waypoint x="625" y="1630"/>
+        <di:waypoint x="657" y="1630"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0fhrsf8_di" bpmnElement="Flow_0fhrsf8">
+        <di:waypoint x="1062" y="1620"/>
+        <di:waypoint x="1115" y="1620"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0rkrgt1_di" bpmnElement="Flow_0rkrgt1">
+        <di:waypoint x="580" y="410"/>
+        <di:waypoint x="690" y="410"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ctwiv2_di" bpmnElement="Flow_1ctwiv2">
+        <di:waypoint x="790" y="410"/>
+        <di:waypoint x="875" y="410"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ulj9bn_di" bpmnElement="Flow_1ulj9bn">
+        <di:waypoint x="388" y="410"/>
+        <di:waypoint x="480" y="410"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0afxt0m_di" bpmnElement="Flow_0afxt0m">
+        <di:waypoint x="900" y="435"/>
+        <di:waypoint x="900" y="590"/>
+        <di:waypoint x="765" y="590"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="886" y="508" width="59" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07g5dpl_di" bpmnElement="Flow_07g5dpl">
+        <di:waypoint x="925" y="410"/>
+        <di:waypoint x="1432" y="410"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="925" y="392" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0vuzjr1_di" bpmnElement="Flow_0vuzjr1">
+        <di:waypoint x="1210" y="1365"/>
+        <di:waypoint x="1210" y="760"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1256" y="486" width="77" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1oc49qw_di" bpmnElement="Flow_1oc49qw">
+        <di:waypoint x="1160" y="720"/>
+        <di:waypoint x="1090" y="720"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0yf1is5_di" bpmnElement="Flow_0yf1is5">
+        <di:waypoint x="1050" y="760"/>
+        <di:waypoint x="1050" y="1130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1vfs321_di" bpmnElement="Flow_1vfs321">
+        <di:waypoint x="460" y="913"/>
+        <di:waypoint x="460" y="980"/>
+        <di:waypoint x="230" y="980"/>
+        <di:waypoint x="230" y="590"/>
+        <di:waypoint x="715" y="590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_100mzaq_di" bpmnElement="Flow_100mzaq">
+        <di:waypoint x="740" y="615"/>
+        <di:waypoint x="740" y="775"/>
+        <di:waypoint x="700" y="775"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_1wox2k8_di" bpmnElement="Participant_1wox2k8" isHorizontal="true">
+        <dc:Bounds x="155" y="80" width="1505" height="60"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1ne9zgk_di" bpmnElement="Flow_1ne9zgk">
+        <di:waypoint x="530" y="370"/>
+        <di:waypoint x="530" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1lnhk3v_di" bpmnElement="Flow_1lnhk3v">
+        <di:waypoint x="1210" y="680"/>
+        <di:waypoint x="1210" y="140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00aln80_di" bpmnElement="Flow_00aln80">
+        <di:waypoint x="1040" y="140"/>
+        <di:waypoint x="1040" y="680"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+<qbp:processSimulationInfo xmlns:qbp="http://www.qbp-simulator.com/Schema201212" id="qbp_b4d90990-41fc-28e8-bc02-ef6aa53f6b82" processInstances="5" startDateTime="2025-11-17T02:00:00.000Z" currency="USD"><qbp:arrivalRateDistribution type="UNIFORM" mean="NaN" arg1="86400" arg2="259200"><qbp:timeUnit>days</qbp:timeUnit></qbp:arrivalRateDistribution><qbp:timetables><qbp:timetable id="DEFAULT_TIMETABLE" default="true" name="Default"><qbp:rules><qbp:rule fromTime="09:00:00.000+00:00" toTime="17:00:00.000+00:00" fromWeekDay="MONDAY" toWeekDay="FRIDAY"/></qbp:rules></qbp:timetable><qbp:timetable id="QBP_247_TIMETABLE" default="false" name="24/7"><qbp:rules><qbp:rule fromTime="00:00:00.000+00:00" toTime="23:59:59.999+00:00" fromWeekDay="MONDAY" toWeekDay="SUNDAY"/></qbp:rules></qbp:timetable></qbp:timetables><qbp:resources><qbp:resource id="Lane_07ykb57" name="DEV" totalAmount="2" costPerHour="5.39" timetableId="DEFAULT_TIMETABLE"/><qbp:resource id="Lane_1fvhojh" name="TESTER" totalAmount="1" costPerHour="4.31" timetableId="DEFAULT_TIMETABLE"/><qbp:resource id="Lane_01ac0nw" name="QC" totalAmount="1" costPerHour="3.88" timetableId="DEFAULT_TIMETABLE"/><qbp:resource id="Lane_1ywy1gz" name="BA" totalAmount="1" costPerHour="4.74" timetableId="DEFAULT_TIMETABLE"/><qbp:resource id="Lane_1q5kkn5" name="SALE" totalAmount="1" costPerHour="3.23" timetableId="DEFAULT_TIMETABLE"/><qbp:resource id="Lane_0iau7cq" name="PM" totalAmount="1" costPerHour="6.46" timetableId="DEFAULT_TIMETABLE"/></qbp:resources><qbp:elements><qbp:element id="qbp_209becfb-90fe-c2f3-a8cf-7e05832f0426" elementId="Event_19omeqq"><qbp:durationDistribution type="FIXED" mean="0" arg1="NaN" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution></qbp:element><qbp:element id="qbp_bbe75209-db5b-c827-3a35-d6dd388eda48" elementId="Event_1fiozy6"><qbp:durationDistribution type="FIXED" mean="3600" arg1="NaN" arg2="NaN"><qbp:timeUnit>hours</qbp:timeUnit></qbp:durationDistribution></qbp:element><qbp:element id="qbp_05bb1e63-ba20-fd56-6fc9-40fed624210e" elementId="Activity_0zjds3a" fixedCost="344.8" costThreshold="34.48" durationThreshold="1.5"><qbp:durationDistribution type="FIXED" mean="864000" arg1="NaN" arg2="NaN"><qbp:timeUnit>days</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1fvhojh</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>days</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_a75d06f2-ef9a-0682-aacf-a51811227860" elementId="Activity_1g5g8yg" fixedCost="189.6" costThreshold="18.96" durationThreshold="0.75"><qbp:durationDistribution type="FIXED" mean="432000" arg1="NaN" arg2="NaN"><qbp:timeUnit>days</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1ywy1gz</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>days</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_12ff0a24-d4f2-3f9d-d052-3770052f3722" elementId="Activity_0le9ql6" fixedCost="4.31" costThreshold="0.43" durationThreshold="9"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="900" arg2="3600"><qbp:timeUnit>minutes</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1fvhojh</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>minutes</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_85468e81-3c20-78dd-540c-60d0bd85680a" elementId="Activity_1wuwwlw" fixedCost="10.78" costThreshold="1.08" durationThreshold="9"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="900" arg2="3600"><qbp:timeUnit>minutes</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_07ykb57</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>minutes</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_77c0d8cd-53f4-d469-4199-89a73b5c7f06" elementId="Activity_0c6v42q" fixedCost="258.4" costThreshold="25.84" durationThreshold="0.75"><qbp:durationDistribution type="FIXED" mean="432000" arg1="NaN" arg2="NaN"><qbp:timeUnit>days</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_0iau7cq</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>days</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_e9077b99-7600-4151-60f0-f11bf607afdc" elementId="Activity_0kvtw86"><qbp:durationDistribution type="FIXED" mean="0" arg1="0" arg2="0"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1fvhojh</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_4909e458-edb2-e2f7-b884-a7563e94979a" elementId="Activity_1e8n9fo" fixedCost="310.4" costThreshold="31.04" durationThreshold="1.5"><qbp:durationDistribution type="FIXED" mean="864000" arg1="NaN" arg2="NaN"><qbp:timeUnit>days</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_01ac0nw</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>days</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_0fa12280-da4b-1518-f6bf-326a21057507" elementId="Activity_168e6fi" fixedCost="10.78" costThreshold="1.08" durationThreshold="9"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="900" arg2="3600"><qbp:timeUnit>minutes</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_07ykb57</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>minutes</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_4d5b4cc8-e07d-a2c2-777c-9f4c880892ba" elementId="NhanTask" fixedCost="4.31" costThreshold="0.43" durationThreshold="9"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="900" arg2="3600"><qbp:timeUnit>minutes</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1fvhojh</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>minutes</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_b4d26020-72e8-e1d7-ac99-fbeddd001da6" elementId="Activity_1k5xzs1" fixedCost="6.46" costThreshold="0.65" durationThreshold="9"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="900" arg2="3600"><qbp:timeUnit>minutes</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_0iau7cq</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>minutes</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_b44a8c87-7863-2b2d-5920-734d0d574fd7" elementId="Activity_0iidtkj" fixedCost="1466.08" costThreshold="146.61" durationThreshold="2.5"><qbp:durationDistribution type="FIXED" mean="1468800" arg1="NaN" arg2="NaN"><qbp:timeUnit>days</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_07ykb57</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>days</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_7831a03b-e115-8b82-c46e-53b69e1467a4" elementId="Devi" fixedCost="206.72" costThreshold="20.67" durationThreshold="0.6"><qbp:durationDistribution type="FIXED" mean="345600" arg1="NaN" arg2="NaN"><qbp:timeUnit>days</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_0iau7cq</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>days</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_8820f4e7-f6c0-1406-9b5e-130fd21a435c" elementId="Activity_1od28tl" fixedCost="151.68" costThreshold="15.17" durationThreshold="0.6"><qbp:durationDistribution type="FIXED" mean="345600" arg1="NaN" arg2="NaN"><qbp:timeUnit>days</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1ywy1gz</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>days</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_49b1e0c5-c879-eec3-cfd9-fb2c357c976e" elementId="Activity_19pl7wb"><qbp:durationDistribution type="FIXED" mean="0" arg1="0" arg2="0"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1ywy1gz</qbp:resourceId></qbp:resourceIds></qbp:element><qbp:element id="qbp_3a850f09-3b10-c393-cc16-c51d49f84f54" elementId="Activity_0hzrbr4" fixedCost="37.92" costThreshold="3.79" durationThreshold="0.15"><qbp:durationDistribution type="FIXED" mean="86400" arg1="NaN" arg2="NaN"><qbp:timeUnit>days</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1ywy1gz</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>days</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_462ce9d9-54a0-63ad-00ec-b62940fe8611" elementId="Activity_0jqfqnl" fixedCost="4.74" costThreshold="0.47" durationThreshold="0.15"><qbp:durationDistribution type="FIXED" mean="3600" arg1="NaN" arg2="NaN"><qbp:timeUnit>hours</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1ywy1gz</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>hours</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_a0e720f6-6c2c-b129-c68a-ee8fb8bbddad" elementId="Activity_00b6fth" fixedCost="6.46" costThreshold="0.65" durationThreshold="0.15"><qbp:durationDistribution type="FIXED" mean="3600" arg1="NaN" arg2="NaN"><qbp:timeUnit>hours</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_0iau7cq</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>hours</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_0d6b212c-c111-0dfe-1bca-f45983eda593" elementId="Activity_1t00gqb" fixedCost="6.46" costThreshold="0.65" durationThreshold="0.3"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="3600" arg2="7200"><qbp:timeUnit>hours</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1q5kkn5</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>hours</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_f0bed873-4e83-5e08-02d6-cafc41b6382f" elementId="CommunicationWCus" fixedCost="9.69" costThreshold="0.97" durationThreshold="0.45"><qbp:durationDistribution type="UNIFORM" mean="NaN" arg1="7200" arg2="10800"><qbp:timeUnit>hours</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_1q5kkn5</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>hours</qbp:durationThresholdTimeUnit></qbp:element><qbp:element id="qbp_1c043db5-7138-7153-ae88-3f8de3b53f70" elementId="Activity_11ti1or" fixedCost="516.8" costThreshold="51.68" durationThreshold="1.5"><qbp:durationDistribution type="FIXED" mean="10" arg1="NaN" arg2="NaN"><qbp:timeUnit>seconds</qbp:timeUnit></qbp:durationDistribution><qbp:resourceIds><qbp:resourceId>Lane_0iau7cq</qbp:resourceId></qbp:resourceIds><qbp:durationThresholdTimeUnit>days</qbp:durationThresholdTimeUnit></qbp:element></qbp:elements><qbp:sequenceFlows><qbp:sequenceFlow elementId="Flow_06u5div" executionProbability="0.7"/><qbp:sequenceFlow elementId="Flow_09opg7w" executionProbability="0.3"/><qbp:sequenceFlow elementId="Flow_0afxt0m" executionProbability="0.7"/><qbp:sequenceFlow elementId="Flow_07g5dpl" executionProbability="0.3"/></qbp:sequenceFlows><qbp:statsOptions/></qbp:processSimulationInfo><qbpapi:Results xmlns:qbpapi="http://www.qbp-simulator.com/ApiSchema201212"><qbpapi:Results><qbpapi:process><qbpapi:minCycleTime>12469.704</qbpapi:minCycleTime><qbpapi:averageCycleTime>72947.6936</qbpapi:averageCycleTime><qbpapi:maxCycleTime>247238.08</qbpapi:maxCycleTime><qbpapi:totalCycleTime>3046757.306</qbpapi:totalCycleTime><qbpapi:minCost>27.33809553333333</qbpapi:minCost><qbpapi:averageCost>29.920291757777772</qbpapi:averageCost><qbpapi:maxCost>31.54438725833333</qbpapi:maxCost><qbpapi:totalCost>149.60145878888886</qbpapi:totalCost><qbpapi:minDuration>12469.704</qbpapi:minDuration><qbpapi:averageDuration>15347.693599999995</qbpapi:averageDuration><qbpapi:maxDuration>17157.831</qbpapi:maxDuration><qbpapi:processInstances>5</qbpapi:processInstances></qbpapi:process><qbpapi:elements><qbpapi:element id="Process_1b3z4cy.StartEvent_1" name="Bắt đầu dự án"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>5</qbpapi:count></qbpapi:element><qbpapi:element id="Process_1b3z4cy.Gateway_1b7p2e8" name="GATEWAY 22 XOR"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>5</qbpapi:count></qbpapi:element><qbpapi:element id="Process_1b3z4cy.Event_034tr9s" name="Kết thúc dự án"><qbpapi:duration><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>5</qbpapi:count></qbpapi:element><qbpapi:element id="Process_1b3z4cy.Activity_1t00gqb" name="Thỏa thuận hợp đồng với khách"><qbpapi:duration><qbpapi:min>4224.848</qbpapi:min><qbpapi:max>7057.936</qbpapi:max><qbpapi:average>5810.8394</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>10.25062751111111</qbpapi:min><qbpapi:max>12.792537022222222</qbpapi:max><qbpapi:average>11.673614239444444</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>230400</qbpapi:max><qbpapi:average>46080</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>9.60062751111111</qbpapi:min><qbpapi:max>12.142537022222221</qbpapi:max><qbpapi:average>11.023614239444445</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>4224.548</qbpapi:min><qbpapi:max>7057.6359999999995</qbpapi:max><qbpapi:average>5810.5394</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>5</qbpapi:count></qbpapi:element><qbpapi:element id="Process_1b3z4cy.CommunicationWCus" name="Trao đổi với khách hàng"><qbpapi:duration><qbpapi:min>8244.856</qbpapi:min><qbpapi:max>10563.847</qbpapi:max><qbpapi:average>9536.854199999998</qbpapi:average></qbpapi:duration><qbpapi:cost><qbpapi:min>17.08746802222222</qbpapi:min><qbpapi:max>19.168118280555554</qbpapi:max><qbpapi:average>18.246677518333335</qbpapi:average></qbpapi:cost><qbpapi:waitingTime><qbpapi:min>0</qbpapi:min><qbpapi:max>0</qbpapi:max><qbpapi:average>0</qbpapi:average></qbpapi:waitingTime><qbpapi:idleTime><qbpapi:min>0</qbpapi:min><qbpapi:max>57600</qbpapi:max><qbpapi:average>11520</qbpapi:average></qbpapi:idleTime><qbpapi:costOverThreshold><qbpapi:min>16.117468022222223</qbpapi:min><qbpapi:max>18.198118280555555</qbpapi:max><qbpapi:average>17.276677518333337</qbpapi:average></qbpapi:costOverThreshold><qbpapi:durationOverThreshold><qbpapi:min>8244.405999999999</qbpapi:min><qbpapi:max>10563.396999999999</qbpapi:max><qbpapi:average>9536.404199999999</qbpapi:average></qbpapi:durationOverThreshold><qbpapi:count>5</qbpapi:count></qbpapi:element></qbpapi:elements><qbpapi:resources><qbpapi:resource id="Lane_1fvhojh"><qbpapi:utilization>0</qbpapi:utilization></qbpapi:resource><qbpapi:resource id="Lane_0iau7cq"><qbpapi:utilization>0</qbpapi:utilization></qbpapi:resource><qbpapi:resource id="Lane_01ac0nw"><qbpapi:utilization>0</qbpapi:utilization></qbpapi:resource><qbpapi:resource id="Lane_1ywy1gz"><qbpapi:utilization>0</qbpapi:utilization></qbpapi:resource><qbpapi:resource id="Lane_07ykb57"><qbpapi:utilization>0</qbpapi:utilization></qbpapi:resource><qbpapi:resource id="Lane_1q5kkn5"><qbpapi:utilization>0.10331566903496742</qbpapi:utilization></qbpapi:resource></qbpapi:resources></qbpapi:Results><qbpapi:CycleTimesData><qbpapi:min>12469.704</qbpapi:min><qbpapi:max>247238.08</qbpapi:max><qbpapi:binWidth>23477</qbpapi:binWidth><qbpapi:values><qbpapi:value>3</qbpapi:value><qbpapi:value>1</qbpapi:value><qbpapi:value>1</qbpapi:value></qbpapi:values></qbpapi:CycleTimesData><qbpapi:CycleTimesInTimetableData><qbpapi:min>12469.704</qbpapi:min><qbpapi:max>17157.831</qbpapi:max><qbpapi:binWidth>469</qbpapi:binWidth><qbpapi:values><qbpapi:value>1</qbpapi:value><qbpapi:value>1</qbpapi:value><qbpapi:value>1</qbpapi:value><qbpapi:value>2</qbpapi:value></qbpapi:values></qbpapi:CycleTimesInTimetableData><qbpapi:WaitingTimesData><qbpapi:min>0</qbpapi:min><qbpapi:max>5e-324</qbpapi:max><qbpapi:binWidth>1</qbpapi:binWidth><qbpapi:values><qbpapi:value>5</qbpapi:value></qbpapi:values></qbpapi:WaitingTimesData><qbpapi:CostsData><qbpapi:min>27.33809553333333</qbpapi:min><qbpapi:max>31.54438725833333</qbpapi:max><qbpapi:binWidth>1</qbpapi:binWidth><qbpapi:values><qbpapi:value>1</qbpapi:value><qbpapi:value>3</qbpapi:value><qbpapi:value>1</qbpapi:value></qbpapi:values></qbpapi:CostsData></qbpapi:Results></bpmn:definitions>
